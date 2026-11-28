@@ -1,0 +1,283 @@
+/* Theme Variables */
+        :root {
+            --bg-start: #f8fafc;
+            --bg-end: #e2e8f0;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+ 
+            /* Player & Status Colors */
+            --x-color: #4f46e5;
+            --x-bg: #eef2ff;
+            --o-color: #e11d48;
+            --o-bg: #fff1f2;
+            --win-color: #10b981;
+            --win-bg: #ecfdf5;
+            --draw-color: #f59e0b;
+            --draw-bg: #fffbeb;
+ 
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+ 
+        /* Reset & Base Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+ 
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            -webkit-tap-highlight-color: transparent;
+        }
+ 
+        /* Main Game Container */
+        .game-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+ 
+        /* Header */
+        header {
+            margin-bottom: 1.5rem;
+        }
+ 
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.25rem;
+        }
+ 
+        .subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+ 
+        /* Scoreboard Grid */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+ 
+        .score-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 0.75rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+ 
+        .score-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+ 
+        .score-value {
+            font-size: 1.625rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+ 
+        #score-x { color: var(--x-color); }
+        #score-o { color: var(--o-color); }
+        #score-draws { color: var(--draw-color); }
+ 
+        /* Turn & Result Status Banner */
+        .status-banner {
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+ 
+        .status-banner.turn-x {
+            background: var(--x-bg);
+            color: var(--x-color);
+        }
+ 
+        .status-banner.turn-o {
+            background: var(--o-bg);
+            color: var(--o-color);
+        }
+ 
+        .status-banner.win {
+            background: var(--win-bg);
+            color: var(--win-color);
+        }
+ 
+        .status-banner.draw {
+            background: var(--draw-bg);
+            color: var(--draw-color);
+        }
+ 
+        /* 3x3 Interactive Board */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            background: #f1f5f9;
+            padding: 0.75rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.75rem;
+            aspect-ratio: 1 / 1;
+        }
+ 
+        .cell {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            font-size: 2.75rem;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+            aspect-ratio: 1 / 1;
+        }
+ 
+        .cell:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+            box-shadow: var(--shadow-md);
+        }
+ 
+        .cell:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+ 
+        .cell:disabled {
+            cursor: default;
+        }
+ 
+        .cell:focus-visible {
+            outline: 3px solid rgba(79, 70, 229, 0.4);
+            outline-offset: 2px;
+        }
+ 
+        /* Mark Colors */
+        .cell.mark-x {
+            color: var(--x-color);
+        }
+ 
+        .cell.mark-o {
+            color: var(--o-color);
+        }
+ 
+        /* Winning Cell Highlight */
+        .cell.winner {
+            background: var(--win-bg);
+            border-color: var(--win-color);
+            color: var(--win-color);
+            transform: scale(1.03);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+ 
+        /* Pop-in Animation for Marks */
+        @keyframes popMark {
+            0% { transform: scale(0.4); opacity: 0; }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .cell-content {
+            display: inline-block;
+            animation: popMark 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+ 
+        /* Action Footer */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+ 
+        .btn {
+            border-radius: 12px;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+ 
+        .btn-primary {
+            background: var(--text-primary);
+            color: #ffffff;
+            border: 1px solid var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+ 
+        .btn-primary:hover {
+            background: #1e293b;
+            transform: translateY(-1px);
+        }
+ 
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+ 
+        .btn-secondary:hover {
+            background: #f1f5f9;
+            color: var(--text-primary);
+            border-color: #cbd5e1;
+        }
+ 
+        .btn:active {
+            transform: scale(0.97);
+        }
+ 
+        /* Responsive Scaling */
+        @media (min-width: 480px) {
+            .game-container {
+                padding: 2.25rem 2rem;
+            }
+            .cell {
+                font-size: 3.25rem;
+            }
+        }
